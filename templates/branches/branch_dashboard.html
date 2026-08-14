@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background-color: #e74c3c;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: bold;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .category-card:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>{{ branch.name }} - Branch Dashboard</h2>
+        <a href="/logout/">Logout</a>
+    </div>
+
+    <div class="container">
+        <p class="welcome">Welcome, <strong>{{ user.username }}</strong></p>
+
+        <div class="category-grid">
+            <a href="/branch-dashboard/loan/" class="category-card">Loan</a>
+            <a href="/branch-dashboard/chitty/" class="category-card">Chitty</a>
+            <a href="/branch-dashboard/others/" class="category-card">Others</a>
+        </div>
+    </div>
+</body>
+</html>

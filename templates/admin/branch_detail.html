@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ branch.name }} - Branch Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .container h1 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            width: 140px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>Bank Admin Panel</h2>
+    </div>
+
+    <div class="container">
+        <h1>{{ branch.name }}</h1>
+        
+        <a href="/branches/{{ branch.id }}/edit/" style="display:inline-block; margin-bottom:15px; background-color:#2c3e50; color:white; padding:6px 14px; border-radius:4px; text-decoration:none; font-size:13px;">
+            Edit Branch
+        </a>
+
+        <div class="detail-row">
+            <div class="detail-label">Branch Code</div>
+            <div class="detail-value">{{ branch.branch_code }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Address</div>
+            <div class="detail-value">{{ branch.address }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">City</div>
+            <div class="detail-value">{{ branch.city }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">State</div>
+            <div class="detail-value">{{ branch.state }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Phone</div>
+            <div class="detail-value">{{ branch.phone }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Manager</div>
+            <div class="detail-value">{{ branch.manager_name }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Email</div>
+            <div class="detail-value">{{ branch.email }}</div>
+        </div>
+
+        <h2 style="margin-top: 30px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #ddd; padding-bottom: 8px;">
+            Personal Loans
+        </h2>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            {% for doc in personal_loans %}
+                <li style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <span>
+                        <strong>{{ doc.title }}</strong>
+                        <br>
+                        <span style="color: #aaa; font-size: 12px;">
+                            Uploaded {{ doc.uploaded_at|date:"d M Y" }} by {{ doc.uploaded_by.username }}
+                        </span>
+                    </span>
+                    <a href="{{ doc.file.url }}" download style="background-color: #2c3e50; color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 13px;">
+                        Download
+                    </a>
+                </li>
+            {% empty %}
+                <li style="color: #888; font-style: italic; padding: 10px 0;">No personal loans uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2 style="margin-top: 30px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #ddd; padding-bottom: 8px;">
+            Business Loans
+        </h2>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            {% for doc in business_loans %}
+                <li style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <span>
+                        <strong>{{ doc.title }}</strong>
+                        <br>
+                        <span style="color: #aaa; font-size: 12px;">
+                            Uploaded {{ doc.uploaded_at|date:"d M Y" }} by {{ doc.uploaded_by.username }}
+                        </span>
+                    </span>
+                    <a href="{{ doc.file.url }}" download style="background-color: #2c3e50; color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 13px;">
+                        Download
+                    </a>
+                </li>
+            {% empty %}
+                <li style="color: #888; font-style: italic; padding: 10px 0;">No business loans uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2 style="margin-top: 30px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #ddd; padding-bottom: 8px;">
+            Mahila Loans
+        </h2>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            {% for doc in mahila_loans %}
+                <li style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <span>
+                        <strong>{{ doc.title }}</strong>
+                        <br>
+                        <span style="color: #aaa; font-size: 12px;">
+                            Uploaded {{ doc.uploaded_at|date:"d M Y" }} by {{ doc.uploaded_by.username }}
+                        </span>
+                    </span>
+                    <a href="{{ doc.file.url }}" download style="background-color: #2c3e50; color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 13px;">
+                        Download
+                    </a>
+                </li>
+            {% empty %}
+                <li style="color: #888; font-style: italic; padding: 10px 0;">No mahila loans uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2 style="margin-top: 30px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #ddd; padding-bottom: 8px;">
+            Chitty Documents
+        </h2>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            {% for doc in chitty_documents %}
+                <li style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <span>
+                        <strong>{{ doc.title }}</strong>
+                        <br>
+                        <span style="color: #aaa; font-size: 12px;">
+                            Uploaded {{ doc.uploaded_at|date:"d M Y" }} by {{ doc.uploaded_by.username }}
+                        </span>
+                    </span>
+                    <a href="{{ doc.file.url }}" download style="background-color: #2c3e50; color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 13px;">
+                        Download
+                    </a>
+                </li>
+            {% empty %}
+                <li style="color: #888; font-style: italic; padding: 10px 0;">No chitty documents uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2 style="margin-top: 30px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #ddd; padding-bottom: 8px;">
+            Other Documents
+        </h2>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            {% for doc in other_documents %}
+                <li style="padding: 12px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <span>
+                        <strong>{{ doc.title }}</strong>
+                        <br>
+                        <span style="color: #aaa; font-size: 12px;">
+                            Uploaded {{ doc.uploaded_at|date:"d M Y" }} by {{ doc.uploaded_by.username }}
+                        </span>
+                    </span>
+                    <a href="{{ doc.file.url }}" download style="background-color: #2c3e50; color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 13px;">
+                        Download
+                    </a>
+                </li>
+            {% empty %}
+                <li style="color: #888; font-style: italic; padding: 10px 0;">No other documents uploaded yet.</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/admin-dashboard/" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
